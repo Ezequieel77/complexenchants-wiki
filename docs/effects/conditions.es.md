@@ -42,5 +42,5 @@ conditions:
 | `in_combat` | `true` / `false` | — |
 | `in_zone` | lista de zonas (de `zone`; basta una) | — |
 | `has_mark`, `victim_has_mark`, `attacker_has_mark` | lista de marcas (basta una) | — / víctima / atacante |
-| `var_is` | variables y su valor: `{ modo: tank, cargas: 3 }` (todas deben coincidir; sin valor = 0) | — |
+| `var_is` | variables y su valor: `{ modo: tank, cargas: 3 }` (todas deben coincidir **exactamente**; sin valor = 0). Para mayor o menor que, usa `expression: "var('cargas') > 2"` | — |
 | `expression` | fórmula; se cumple si no vale 0 | — |

@@ -42,5 +42,5 @@ conditions:
 | `in_combat` | `true` / `false` | — |
 | `in_zone` | list of zones (from `zone`; any of them) | — |
 | `has_mark`, `victim_has_mark`, `attacker_has_mark` | list of marks (any of them) | — / victim / attacker |
-| `var_is` | variables and their value: `{ mode: tank, stacks: 3 }` (all must match; unset = 0) | — |
+| `var_is` | variables and their value: `{ mode: tank, stacks: 3 }` (all must match **exactly**; unset = 0). For more/less than, use `expression: "var('stacks') > 2"` | — |
 | `expression` | formula; true if it isn't 0 | — |

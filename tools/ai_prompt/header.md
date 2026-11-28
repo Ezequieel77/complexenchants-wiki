@@ -39,6 +39,10 @@ the file format, the full catalog of triggers, conditions, targets and effects, 
 - **`<calc:…>`** (descriptions only) understands `level`, `+ - * / ^ ( )`, `min`, `max`, `round`, `floor`, `ceil`,
   `abs` and `value(N, arg)`. **No `a ? b : c`**, no comparisons, no game variables. For "33/66/100" use something
   like `<calc:33 * level + floor(level / 3)>` or a `levels:` value plus `<value:…>`.
+- **Texts shown in game** (`message`, `actionbar`, `title`, `bossbar`) only understand `<player>`, `<target>`,
+  `<victim>`, `<attacker>`, `<level>` and `<var:name>`. **`<calc:…>` and `<value:…>` don't work there** (they show
+  as plain text): to show a computed number, store it first with `set_var` and use `<var:name>`, or write one
+  text per level with `levels:`. Skill `requirements` messages only understand `<name>`.
 - **`<value:N:arg>`**: N is the effect's position in `effects:` starting at 1; inside a group, `N.M` (the group's
   M-th effect). The argument must exist on that effect (`chance` and `cooldown` always work).
 - **Groups**: one `chance`, `cooldown`, `conditions` and `trigger` for all its effects. Effects inside a group must
@@ -65,6 +69,10 @@ the file format, the full catalog of triggers, conditions, targets and effects, 
 - **Killing at once**: use `damage` with a huge `amount` and `bypass-armor: true` (armour isn't destroyed; totems
   still save). Don't use a huge `set_damage`: it wears out the victim's armour.
 - **Percent-like conditions** use `%`: `victim_health_below: 50%`.
+- **`var_is` means exactly equal** (`var_is: { stacks: 3 }` is true only with 3). For "more than", "at least" or a
+  range, use `- expression: "var('stacks') > 0"`.
+- **Delays add up inside a group**: each `delay` counts from the previous step, not from the start. Two effects
+  that must happen at the same moment after a wait: put the `delay` only on the first one of them.
 - **Variables**: `set_var` / `add_var` are `persistent: true` by default (saved in the player); use
   `persistent: false` for temporary stacks. Read them with `var('name')`.
 - **`levels:`** gives exact values for specific levels (`levels: { 3: { chance: 100 } }`); the other levels use the

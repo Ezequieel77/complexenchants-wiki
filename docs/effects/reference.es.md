@@ -78,8 +78,10 @@ Los cinco primeros pasan por el [cálculo de daño](mechanics.md#como-se-calcula
 | `bossbar` | `id`, `text`, [`color`: white], [`style`: solid], [`progress`: 1], [`duration`: 0] | self | Crea o actualiza la barra con ese id. Pídela cada segundo con `duration: 2` para verla mientras llevas el objeto. `duration: 0` = hasta `bossbar_remove`. |
 | `bossbar_remove` | `id` | self | |
 
-- **Texto** (`message`, `actionbar`, `title`): MiniMessage con `<player>`, `<target>`, `<victim>`,
-  `<attacker>`, `<level>` y `<var:nombre>` (valor de una variable tuya).
+- **Texto** (`message`, `actionbar`, `title`, `bossbar`): MiniMessage con `<player>`, `<target>`, `<victim>`,
+  `<attacker>`, `<level>` y `<var:nombre>` (valor de una variable tuya). `<calc:…>` y `<value:…>` solo funcionan en
+  la descripción: para mostrar un número calculado, guárdalo antes con `set_var` y muéstralo con `<var:nombre>`.
+  Los mensajes de `requirements` de una habilidad activa solo tienen `<name>` (el nombre del encantamiento).
 - **`command`**: los mismos marcadores, en texto plano. En los mobs, `<victim>`, `<attacker>` y `<target>`
   son su UUID, nunca su nombre: un nombre personalizado no puede colar argumentos en un comando de consola.
 - **`particle`**: solo acepta partículas sin datos extra (por ahora, nada de `dust` ni `block`).

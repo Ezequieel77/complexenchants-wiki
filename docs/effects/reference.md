@@ -78,8 +78,10 @@ The first five go through the [damage calculation](mechanics.md#how-damage-is-ca
 | `bossbar` | `id`, `text`, [`color`: white], [`style`: solid], [`progress`: 1], [`duration`: 0] | self | Creates or updates the bar with that id. Ask for it every second with `duration: 2` to show it while the item is worn. `duration: 0` = until `bossbar_remove`. |
 | `bossbar_remove` | `id` | self | |
 
-- **Text** (`message`, `actionbar`, `title`) is MiniMessage with `<player>`, `<target>`, `<victim>`,
-  `<attacker>`, `<level>` and `<var:name>` (one of your variables).
+- **Text** (`message`, `actionbar`, `title`, `bossbar`) is MiniMessage with `<player>`, `<target>`, `<victim>`,
+  `<attacker>`, `<level>` and `<var:name>` (one of your variables). `<calc:…>` and `<value:…>` only work in the
+  description: to show a computed number, store it first with `set_var` and show it with `<var:name>`.
+  An active skill's `requirements` messages only have `<name>` (the enchantment's name).
 - **`command`** has the same placeholders as plain text. For mobs, `<victim>`, `<attacker>` and `<target>`
   are their UUID, never their name: a custom name can't sneak arguments into a console command.
 - **`particle`** only accepts particles without extra data (no `dust` or `block` for now).
