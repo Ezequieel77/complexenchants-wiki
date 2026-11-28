@@ -1,0 +1,29 @@
+# 4) Variables: each kill adds a stack (max 5), each stack gives damage, getting hit clears them.
+name: "Bloodlust"
+rarity: legendary
+max-level: 3
+applicable: [swords]
+description:
+  - "<gray>Each kill gives a stack (max <white>5</white>): <white>+<value:2:percent>%</white>"
+  - "<gray>damage per stack. Getting hit removes them."
+effects:
+  # 1. A kill adds a stack (not saved when you leave).
+  - effect: add_var
+    trigger: kill
+    name: bloodlust_stacks
+    amount: 1
+    persistent: false
+    conditions:
+      - expression: "var('bloodlust_stacks') < 5"
+  # 2. The bonus: the shown value is the one per stack.
+  - effect: damage_bonus
+    trigger: melee_attack
+    percent: "var('bloodlust_stacks') * (2 + level)"
+    conditions:
+      - expression: "var('bloodlust_stacks') > 0"
+  # 3. Getting hit by a mob or a player clears the stacks.
+  - effect: set_var
+    trigger: take_entity_damage
+    name: bloodlust_stacks
+    value: 0
+    persistent: false

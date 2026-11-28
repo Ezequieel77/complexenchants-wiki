@@ -31,3 +31,15 @@ archivos de fábrica del plugin (inglés) y de la carpeta en español:
 ```
 py tools/default_enchants.py ../ComplexEnchants/core/src/main/resources/defaults ../default/ComplexEnchants docs
 ```
+
+## Prompt para crear encantamientos con IA
+
+`docs/ai-prompt(.es).md` y `docs/assets/complexenchants-ai-prompt.txt` los genera `tools/ai_prompt.py` a partir de
+`EFFECTS.md` y `README.md` del plugin, la plantilla `_example.yml`, las rarezas y grupos de fábrica, las instrucciones
+de `tools/ai_prompt/header.md` y los ejemplos de `tools/ai_prompt/examples/` (validarlos con los cargadores del plugin
+si se cambian):
+
+```
+py tools/ai_prompt.py ../ComplexEnchants docs
+```
+

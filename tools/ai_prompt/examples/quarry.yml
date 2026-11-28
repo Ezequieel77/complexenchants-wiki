@@ -1,0 +1,19 @@
+# 3) A mining enchantment: area mining, only pickaxe blocks, never while sneaking.
+name: "Quarry"
+rarity: epic
+max-level: 2
+applicable: [pickaxes]
+description:
+  - "<gray>Mines a <white>3x3x<calc:level></white> area of stone and ores."
+  - "<gray>Sneak to mine a single block."
+effects:
+  - effect: area_mining
+    trigger: mine_block
+    radius: 1
+    depth: 0
+    blocks: ["#minecraft:mineable/pickaxe"]
+    levels:
+      2: { depth: 1 }
+    conditions:
+      - block_type: ["#minecraft:mineable/pickaxe"]
+      - sneaking: false

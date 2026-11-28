@@ -1,0 +1,18 @@
+# 2) A combat enchantment: a chance on hit, a condition, a cooldown and values shown in the description.
+name: "Venom Blade"
+rarity: rare
+max-level: 4
+applicable: [swords, axes]
+description:
+  - "<gray><white><value:1:chance>%</white> chance to poison"
+  - "<gray>the victim for <white><value:1:duration>s</white>."
+effects:
+  - effect: potion
+    trigger: melee_attack
+    target: victim
+    potion: poison
+    duration: "2 + level"
+    chance: "10 + 5 * level"
+    cooldown: 3
+    conditions:
+      - victim_type: [player, monster]

@@ -1,0 +1,27 @@
+# 5) An active skill: the player uses it (skill book or sneak + F); a group with a delay.
+name: "Shockwave"
+rarity: mythic
+max-level: 3
+applicable: [maces]
+description:
+  - "<gray>Skill: pushes back everything within 6 blocks"
+  - "<gray>and slows it down. Cooldown: <white><calc:50 - 10 * level>s</white>."
+active-skill:
+  cooldown: "50 - 10 * level"
+effects:
+  - effect: group
+    trigger: active_skill
+    effects:
+      - effect: knockback
+        strength: 2
+        target: { type: nearby, radius: 6, max: 20, entities: [player, monster] }
+      - effect: potion
+        target: { type: nearby, radius: 6, max: 20, entities: [player, monster] }
+        potion: slowness
+        amplifier: 1
+        duration: "1 + level"
+      - effect: sound
+        sound: entity.generic.explode
+      - effect: message
+        text: "<gold>* SHOCKWAVE *"
+        delay: 0.5

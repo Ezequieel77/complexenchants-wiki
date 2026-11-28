@@ -1,0 +1,23 @@
+# 6) A defensive enchantment: saves you from a killing blow, with exact values per level.
+name: "Guardian Angel"
+rarity: abyssal
+max-level: 3
+applicable: [chestplates]
+description:
+  - "<gray>A killing blow is cancelled and you heal"
+  - "<gray><white><value:1.2:amount></white> HP. Cooldown: <white><value:1:cooldown>s</white>."
+effects:
+  - effect: group
+    trigger: fatal_damage
+    cooldown: 600
+    levels:
+      2: { cooldown: 450 }
+      3: { cooldown: 300 }
+    effects:
+      - effect: cancel_event
+      - effect: heal
+        amount: "4 * level"
+      - effect: sound
+        sound: item.totem.use
+      - effect: message
+        text: "<yellow>Your Guardian Angel saved you!"

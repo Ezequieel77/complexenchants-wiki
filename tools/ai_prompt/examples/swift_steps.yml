@@ -1,0 +1,12 @@
+# 1) A passive enchantment: no trigger, it works while the boots are worn.
+name: "Swift Steps"
+rarity: simple
+max-level: 3
+applicable: [boots]
+description:
+  - "<gray>+<calc:5 * level>% movement speed."
+effects:
+  # Passive effects have no trigger. Base speed is 0.1, so +0.005 = +5 %.
+  - effect: attribute
+    attribute: movement_speed
+    amount: "0.005 * level"
