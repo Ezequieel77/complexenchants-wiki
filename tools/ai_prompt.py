@@ -24,7 +24,7 @@ DEFAULTS = os.path.join(PLUGIN, 'core', 'src', 'main', 'resources', 'defaults')
 
 # Secciones de EFFECTS.md que entran en el prompt (en este orden).
 EFFECT_SECTIONS = ['Anatomy of an effect', 'Effect groups', 'Active skills', 'Where an enchantment is active',
-                   'Formulas and levels', 'Triggers', 'Targets', 'Conditions', 'Effects reference',
+                   'Formulas and levels', 'Triggers', 'Targets', 'Costs', 'Conditions', 'Effects reference',
                    'How damage is calculated', 'Tools: area, vein and drops', 'Passive effects',
                    'Values in the description', 'Limitations']
 
