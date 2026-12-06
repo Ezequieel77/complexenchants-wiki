@@ -69,6 +69,9 @@ effects.registerTrigger("miplugin:impulso", true);       // y luego: effects.fir
 - **Costos** (desde la 1.2.0): `effects.registerCost(CustomCost)` con `canPay(player, cantidad)`,
   `pay(player, cantidad)` y, si quieres, `notEnough(player, cantidad)` para el aviso que muestra una habilidad
   activa cuando no alcanza.
+- **Revisar el valor de una condición** (desde la 1.2.0): un `CustomCondition` puede sobrescribir `check(valor)`
+  para rechazar un valor mal escrito al cargar (texto, lista o true/false). Devuelve el motivo, en pocas palabras;
+  entonces la condición da un error y ese efecto se salta, igual que con una condición del catálogo.
 - **Marcas y silencio** (desde la 1.2.0): `effects.markLeft(entidad, nombre)` (cuánto le queda a una marca) y
   `effects.silenceMark()` (el nombre de la marca que silencia las habilidades activas, `skills.silence-mark`). Pon
   esa marca para silenciar a un jugador; compruébala para respetarla en tus propias habilidades.

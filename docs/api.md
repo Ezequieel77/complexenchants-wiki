@@ -68,6 +68,9 @@ effects.registerTrigger("myplugin:dash", true);         // then: effects.fireTri
   two items with the same effect can add up.
 - **Costs** (since 1.2.0): `effects.registerCost(CustomCost)` with `canPay(player, amount)`, `pay(player, amount)`
   and, optionally, `notEnough(player, amount)` for the message an active skill shows when it can't be paid.
+- **Checking condition values** (since 1.2.0): a `CustomCondition` can override `check(value)` to reject a badly
+  written value when loading (text, list or true/false). It returns why, in a few words; the condition is then an
+  error and that effect is skipped, like a built-in condition.
 - **Marks and silence** (since 1.2.0): `effects.markLeft(entity, name)` (time left on a mark) and
   `effects.silenceMark()` (the name of the mark that silences active skills, `skills.silence-mark`). Put that mark
   to silence a player; check it to respect it in your own skills.
