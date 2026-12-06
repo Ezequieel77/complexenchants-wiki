@@ -1,7 +1,8 @@
 # Costs
 
-`cost:` (since 1.2.0) makes an effect, a group or an active skill cost something that **another plugin** provides
-(mana, money, energy…). ComplexSkills registers `complexskills:mana`. Example (with ComplexSkills installed):
+`cost:` (since 1.2.0) makes an effect, a group or an active skill cost something that **another plugin** registers
+through the API. ComplexEnchants has no costs of its own: today the only one is `complexskills:mana`, from
+ComplexSkills. Example (with ComplexSkills installed):
 
 ```text
 - effect: damage_bonus
