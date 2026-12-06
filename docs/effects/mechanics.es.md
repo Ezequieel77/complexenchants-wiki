@@ -44,7 +44,8 @@ rebotan el daño sin fin.
 
 ## Efectos pasivos
 
-Los efectos pasivos (`attribute`, `permanent_potion`) no llevan trigger: están activos mientras el objeto lo esté.
+Los efectos pasivos (`attribute`, `permanent_potion` y los que agreguen otros plugins) no llevan trigger: están
+activos mientras el objeto lo esté.
 
 - Los cambios de atributos nunca se guardan en el jugador: un cierre inesperado no deja bonus "fantasma".
 - Las pociones permanentes vuelven tras la leche, un tótem o `/effect clear`, y al reaparecer. Se quitan al

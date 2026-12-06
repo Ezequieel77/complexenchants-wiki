@@ -266,13 +266,14 @@ An enchantment does things through its `effects:` list. This is the complete cat
 | `conditions` | All must be true (conditions). |
 | `levels` | Exact values for specific levels: `levels: { 5: { chance: 100 } }`. Any argument, `chance` or `cooldown`. |
 | `every` | Only for the `interval` trigger: every how many seconds (minimum 1). |
+| `cost` | What it costs, from another plugin: `cost: { complexskills:mana: 20 }` (an amount or a formula). See costs. |
 | *other keys* | The effect's own arguments (`percent`, `potion`…). |
 
 **Errors never half-run an effect.** If an effect has an error (unknown effect, a trigger it can't use,
 a wrong formula, a broken condition…), that whole effect is skipped and the console says exactly where
 and why; the rest keeps working. Unknown keys and out-of-range values are only warnings.
 
-The order of checks when a trigger happens is: cooldown → conditions → chance → targets → effect. If an
+The order of checks when a trigger happens is: cooldown → conditions → chance → targets → cost → effect. If an
 effect does not run, its cooldown is not used up.
 
 ### Effect groups
@@ -360,20 +361,18 @@ effects:
     duration: 8
 ```
 
-- **How to activate them**:
-  - with the **skill book** (`/ce give skillbook <players> [amount]`):
-    right-click and a menu opens with your skills, their level and cooldown;
-  - with the **key** in `skills.keybind` (`config.yml`): `sneak_swap` (sneak + swap hands key, F), `swap`
-    (just F) or `none`. With one skill available it is activated; with several, the menu opens.
-    `skills.keybind-requires-book` can make the key need the book too: `false` (it always works), `hotbar` (the book
-    in the hotbar or the other hand: the same slot it costs Bedrock players, who can't use the keys) or `inventory`
-    (anywhere in the inventory). Without the book, the key does what it normally does. The plugin's default
-    configuration uses `hotbar`.
+- **How to activate them**: with the **skill book** (`/ce give skillbook <players> [amount]`): right-click and
+  a menu opens with your skills, their level and cooldown. Click one to activate it. There is no key combination
+  (since 1.2.0): Shift + F belongs to ComplexSkills.
+- **With ComplexSkills installed**: the book is the **same item** in both plugins (`/skills give-book`
+  gives it too) and right-click opens ComplexSkills' book menu instead, with its ability **and** these
+  enchantments together. Old books from either plugin still work.
 - **Which skills you have**: those of the items in your hands, armour and **hotbar** (with the book in your
   hand, the sword still counts). Outside their slot, effects that touch "the enchanted item" (`repair`,
   `damage_item`, `remove_enchant`) act on what you hold.
-- **Before activating**, in this order: silence, the skill's cooldown and requirements. If something fails,
-  the player gets the message and nothing else happens (no cooldown is spent).
+- **Before activating**, in this order: silence, the skill's cooldown, requirements and `cost`. If something
+  fails, the player gets the message and nothing else happens (no cooldown is spent, nothing is paid).
+- **Cost**: `active-skill` can also take `cost:` (see costs); it may only depend on `level`.
 - **Silence**: anyone with the `skills.silence-mark` mark (`silenced` by default, set with a `mark` effect)
   can't use skills.
 - A skill's effects can also have their own conditions, chance and cooldown, like any other effect.
@@ -381,8 +380,6 @@ effects:
 ```yaml
 # config.yml
 skills:
-  keybind: sneak_swap
-  keybind-requires-book: hotbar   # false | hotbar | inventory
   silence-mark: silenced
   book:
     material: book
@@ -438,6 +435,9 @@ Any number can be a formula: `"10 + 5 * level"`, `"min(level, 3)"`, `"victim_hea
 Using a variable the trigger doesn't have is an error when loading, and the message lists the ones that
 exist there. A result that isn't a number (division by zero…) counts as 0. Formulas that only use `level`
 are calculated once when loading, so in game they cost the same as a plain number.
+
+**Levels above `max-level`** (since 1.2.0): an item with a higher level (for example 255 with `/ce enchant`, or
+one made before lowering `max-level`) works exactly like the maximum level, `level` in formulas included.
 
 ### Triggers
 
@@ -496,7 +496,13 @@ target:
   radius: 6          # blocks, 0.5–32 (default 5)
   max: 5             # entities, 1–64 (default 10)
   entities: [monster]   # optional filter (see victim_type below)
+  hurtable: true     # optional: only who you could hit right now
 ```
+
+`hurtable` (since 1.2.0) asks the server, for each entity, whether you could hit it right now (a fake hit that
+nobody sees): `true` keeps only those you could hurt, so your party, allies of a clan plugin and anyone in a
+no-PvP region are left out; `false` keeps only the others (for example, to heal allies). Players in creative or
+spectator never count as hurtable. Without the option, everyone. It's applied before `max`.
 
 If the target doesn't exist in that event (a death with no attacker), the effect doesn't run.
 
@@ -602,7 +608,7 @@ The first five go through the damage calculation.
 | `actionbar` | `text` | self |
 | `title` | `title`, [`subtitle`: ""], [`fade-in`: 0.5], [`stay`: 2], [`fade-out`: 0.5] (s) | self |
 | `sound` | `sound`, [`volume`: 1], [`pitch`: 1] | self |
-| `particle` | `particle`, [`count`: 10], [`spread`: 0.5] | self |
+| `particle` | `particle`, [`count`: 10], [`spread`: 0.5], and the particle's data (see below) | self |
 | `command` | `command`, [`as`: console] (`console` or `player`) | self (once per target) |
 | `cancel_event` | — (cancellable triggers) | — |
 | `repair` | `amount` | — (the enchanted item) |
@@ -633,7 +639,27 @@ The first five go through the damage calculation.
   An active skill's `requirements` messages only have `<name>` (the enchantment's name).
 - **`command`** has the same placeholders as plain text. For mobs, `<victim>`, `<attacker>` and `<target>`
   are their UUID, never their name: a custom name can't sneak arguments into a console command.
-- **`particle`** only accepts particles without extra data (no `dust` or `block` for now).
+- **`particle`** with data (since 1.2.0): some particles need one more option.
+  - `dust`: `color` and [`size`: 1] (0.01–4).
+  - `dust_color_transition`: `color`, `color-to` and [`size`: 1].
+  - `entity_effect`, `effect`, `instant_effect`…: `color`.
+  - `block`, `falling_dust`, `block_marker`, `dust_pillar`…: `block` (a block, e.g. `diamond_block`).
+  - `item`: `item` (an item, e.g. `golden_apple`).
+
+  A color is `"#RRGGBB"` or a Minecraft color name (`red`, `gold`, `aqua`, `light_purple`…). If a particle is
+  missing its data, the effect is skipped with an error; data on a particle that takes none is only a warning.
+  Particles that need something else (`vibration`, `trail`, `shriek`…) aren't supported. A `zone`'s border
+  only uses particles without data.
+
+```yaml
+effects:
+  - effect: particle
+    trigger: melee_attack
+    target: victim
+    particle: dust
+    color: "#B00000"
+    size: 1.5
+```
 - **Unbreaking-like**: `cancel_event` with the `item_damage` trigger and a `chance`. It only protects
   the item that has the enchantment.
 
@@ -681,7 +707,8 @@ back and forth forever.
 
 ### Passive effects
 
-Passive effects (`attribute`, `permanent_potion`) take no trigger: they're on while the item is active.
+Passive effects (`attribute`, `permanent_potion`, and those added by other plugins) take no trigger: they're on
+while the item is active.
 
 - Attribute changes are never saved on the player, so a crash can't leave "ghost" bonuses.
 - Permanent potions come back after milk, a totem or `/effect clear`, and after respawning. They're removed

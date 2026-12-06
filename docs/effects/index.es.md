@@ -52,6 +52,7 @@ effects:
 | `conditions` | Todas deben cumplirse ([condiciones](conditions.md)). |
 | `levels` | Valores concretos para niveles sueltos: `levels: { 5: { chance: 100 } }`. Vale para cualquier argumento, `chance` o `cooldown`. |
 | `every` | Solo con el trigger `interval`: cada cuántos segundos (mínimo 1). |
+| `cost` | Lo que cuesta, de otro plugin: `cost: { complexskills:mana: 20 }` (una cantidad o una fórmula). Ver [costos](costs.md). |
 | *otras claves* | Los argumentos propios del efecto (`percent`, `potion`…). |
 
 **Un error nunca deja un efecto a medias.** Si un efecto tiene un error (efecto desconocido, un trigger
@@ -60,7 +61,7 @@ consola dice exactamente dónde y por qué; el resto sigue funcionando. Las clav
 valores fuera de rango solo son avisos.
 
 Cuando ocurre un trigger, el orden de comprobación es: enfriamiento → condiciones → probabilidad →
-targets → efecto. Si un efecto no se ejecuta, no gasta su enfriamiento.
+targets → costo → efecto. Si un efecto no se ejecuta, no gasta su enfriamiento.
 
 ## Dónde está activo un encantamiento
 
@@ -111,3 +112,7 @@ Cualquier número puede ser una fórmula: `"10 + 5 * level"`, `"min(level, 3)"`,
 Usar una variable que el trigger no tiene es un error al cargar, y el mensaje lista las que sí existen
 ahí. Un resultado que no es un número (división por cero…) vale 0. Las fórmulas que solo usan `level` se
 calculan una vez al cargar, así que en juego cuestan lo mismo que un número fijo.
+
+**Niveles por encima de `max-level`** (desde la 1.2.0): un objeto con un nivel mayor (por ejemplo 255 con
+`/ce enchant`, o uno de antes de bajar `max-level`) funciona igual que el nivel máximo, también `level` en las
+fórmulas.

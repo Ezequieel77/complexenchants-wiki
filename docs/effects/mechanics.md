@@ -44,7 +44,8 @@ back and forth forever.
 
 ## Passive effects
 
-Passive effects (`attribute`, `permanent_potion`) take no trigger: they're on while the item is active.
+Passive effects (`attribute`, `permanent_potion`, and those added by other plugins) take no trigger: they're on
+while the item is active.
 
 - Attribute changes are never saved on the player, so a crash can't leave "ghost" bonuses.
 - Permanent potions come back after milk, a totem or `/effect clear`, and after respawning. They're removed

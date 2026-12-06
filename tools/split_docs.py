@@ -28,20 +28,21 @@ PAGES = {
     "effects/skills": (None, None, [(E, 3)], None),
     "effects/triggers": (None, None, [(E, 6)], None),
     "effects/targets": (None, None, [(E, 7)], None),
-    "effects/conditions": (None, None, [(E, 8)], None),
-    "effects/reference": (None, None, [(E, 9)], None),
-    "effects/mechanics": ("How effects work", "Cómo funcionan los efectos", [(E, 10), (E, 11), (E, 12), (E, 13)], None),
-    "effects/debugging": ("Debugging and limitations", "Depuración y limitaciones", [(E, 14), (E, 16)], None),
+    "effects/costs": (None, None, [(E, 8)], None),
+    "effects/conditions": (None, None, [(E, 9)], None),
+    "effects/reference": (None, None, [(E, 10)], None),
+    "effects/mechanics": ("How effects work", "Cómo funcionan los efectos", [(E, 11), (E, 12), (E, 13), (E, 14)], None),
+    "effects/debugging": ("Debugging and limitations", "Depuración y limitaciones", [(E, 15), (E, 17)], None),
     "placeholders": (None, None, [(R, 13)], None),
     "commands": (None, None, [(R, 14)], None),
-    "api": ("API for developers", "API para desarrolladores", [(R, 15), (E, 15)], None),
+    "api": ("API for developers", "API para desarrolladores", [(R, 15), (E, 16)], None),
     "compatibility": ("Compatibility and performance", "Compatibilidad y rendimiento",
                       [(R, 16), (R, 17), (R, 18)], None),
     "faq": (None, None, [(R, 19)], None),
 }
 
 # En la página de la API, la sección de efectos repetiría el título "API for developers".
-RENAME = {(E, 15): ("Effects API", "API de efectos"), (R, 15): ("Enchantments API", "API de encantamientos")}
+RENAME = {(E, 16): ("Effects API", "API de efectos"), (R, 15): ("Enchantments API", "API de encantamientos")}
 
 
 def github_slug(text):

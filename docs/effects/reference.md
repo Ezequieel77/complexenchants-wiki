@@ -53,7 +53,7 @@ The first five go through the [damage calculation](mechanics.md#how-damage-is-ca
 | `actionbar` | `text` | self |
 | `title` | `title`, [`subtitle`: ""], [`fade-in`: 0.5], [`stay`: 2], [`fade-out`: 0.5] (s) | self |
 | `sound` | `sound`, [`volume`: 1], [`pitch`: 1] | self |
-| `particle` | `particle`, [`count`: 10], [`spread`: 0.5] | self |
+| `particle` | `particle`, [`count`: 10], [`spread`: 0.5], and the particle's data (see below) | self |
 | `command` | `command`, [`as`: console] (`console` or `player`) | self (once per target) |
 | `cancel_event` | — (cancellable triggers) | — |
 | `repair` | `amount` | — (the enchanted item) |
@@ -84,6 +84,26 @@ The first five go through the [damage calculation](mechanics.md#how-damage-is-ca
   An active skill's `requirements` messages only have `<name>` (the enchantment's name).
 - **`command`** has the same placeholders as plain text. For mobs, `<victim>`, `<attacker>` and `<target>`
   are their UUID, never their name: a custom name can't sneak arguments into a console command.
-- **`particle`** only accepts particles without extra data (no `dust` or `block` for now).
+- **`particle`** with data (since 1.2.0): some particles need one more option.
+  - `dust`: `color` and [`size`: 1] (0.01–4).
+  - `dust_color_transition`: `color`, `color-to` and [`size`: 1].
+  - `entity_effect`, `effect`, `instant_effect`…: `color`.
+  - `block`, `falling_dust`, `block_marker`, `dust_pillar`…: `block` (a block, e.g. `diamond_block`).
+  - `item`: `item` (an item, e.g. `golden_apple`).
+
+  A color is `"#RRGGBB"` or a Minecraft color name (`red`, `gold`, `aqua`, `light_purple`…). If a particle is
+  missing its data, the effect is skipped with an error; data on a particle that takes none is only a warning.
+  Particles that need something else (`vibration`, `trail`, `shriek`…) aren't supported. A `zone`'s border
+  only uses particles without data.
+
+```yaml
+effects:
+  - effect: particle
+    trigger: melee_attack
+    target: victim
+    particle: dust
+    color: "#B00000"
+    size: 1.5
+```
 - **Unbreaking-like**: `cancel_event` with the `item_damage` trigger and a `chance`. It only protects
   the item that has the enchantment.

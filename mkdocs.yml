@@ -73,6 +73,7 @@ plugins:
             Active skills: Habilidades activas
             Triggers: Triggers
             Targets: Targets
+            Costs: Costos
             Conditions: Condiciones
             Effects reference: Referencia de efectos
             How effects work: Cómo funcionan
@@ -117,6 +118,7 @@ nav:
       - Active skills: effects/skills.md
       - Triggers: effects/triggers.md
       - Targets: effects/targets.md
+      - Costs: effects/costs.md
       - Conditions: effects/conditions.md
       - Effects reference: effects/reference.md
       - How effects work: effects/mechanics.md

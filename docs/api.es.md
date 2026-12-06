@@ -27,9 +27,11 @@ Eventos cancelables, para que los plugins de protecciones, parcelas o clanes pue
 | `BookPurchaseEvent` | Antes de cobrar una compra con `[buy]` (la tienda). Se puede cambiar el precio (descuentos) |
 | `BookTransmuteEvent` | Antes de usar un transmutador sobre un libro. Se puede cambiar la probabilidad |
 | `EnchantEffectEvent` | Antes de ejecutar un efecto (por ejemplo, para impedir efectos entre aliados de un clan) |
+| `BookSuccessEvent` | Antes de tirar la probabilidad de éxito de un libro sobre un objeto. Se puede cambiar para esa tirada |
+| `SkillCooldownEvent` | Al activar una habilidad activa, antes de empezar su enfriamiento. Se pueden cambiar los segundos |
 | `ComplexEnchantsReloadEvent` | Tras cada `/ce reload` correcto (no cancelable) |
 
-Efectos, condiciones y triggers propios: ver la sección de API de [Efectos](#api-de-efectos).
+Efectos (también pasivos), condiciones, triggers y costos propios: ver la sección de API de [Efectos](#api-de-efectos).
 
 Todos los listeners usan `ignoreCancelled = true`: si tu plugin cancela un clic o un evento,
 ComplexEnchants no hace nada. Los métodos que modifican objetos deben llamarse desde el hilo dueño del
@@ -60,3 +62,23 @@ effects.registerTrigger("miplugin:impulso", true);       // y luego: effects.fir
   el encantamiento, el efecto, el trigger, el nivel y los targets. Si lo cancelas (por ejemplo, entre
   aliados de un clan), el efecto no se ejecuta ni empieza su enfriamiento. Solo se crea si algún plugin lo escucha.
 - **`ComplexEnchantsReloadEvent`** se lanza tras cada `/ce reload` correcto.
+- **Efectos pasivos** (desde la 1.2.0): `effects.registerPassiveEffect(CustomPassiveEffect)`. ComplexEnchants
+  llama a `apply(context)` cuando el objeto pasa a estar activo (o cambia de nivel) y a `remove(context)` cuando
+  deja de estarlo, el jugador sale o se recargan los efectos. `context.key()` es distinta para cada objeto y
+  casilla, así dos objetos con el mismo efecto se pueden sumar.
+- **Costos** (desde la 1.2.0): `effects.registerCost(CustomCost)` con `canPay(player, cantidad)`,
+  `pay(player, cantidad)` y, si quieres, `notEnough(player, cantidad)` para el aviso que muestra una habilidad
+  activa cuando no alcanza.
+- **Marcas y silencio** (desde la 1.2.0): `effects.markLeft(entidad, nombre)` (cuánto le queda a una marca) y
+  `effects.silenceMark()` (el nombre de la marca que silencia las habilidades activas, `skills.silence-mark`). Pon
+  esa marca para silenciar a un jugador; compruébala para respetarla en tus propias habilidades.
+- **`SkillCooldownEvent`** (desde la 1.2.0) se lanza al activar una habilidad activa, antes de empezar su
+  enfriamiento. `setSeconds` lo acorta o lo alarga.
+- **`BookSuccessEvent`** (desde la 1.2.0) se lanza al aplicar un libro sobre un objeto, justo antes de tirar su
+  probabilidad de éxito. `setSuccessChance` (0–100) la cambia solo para esa tirada; el libro no cambia.
+- **Habilidades activas desde otro plugin** (desde la 1.2.0): `effects.activeSkills(player)` lista las que el
+  jugador puede usar ahora (id del encantamiento, nombre, nivel, tipo de objeto y enfriamiento que le falta) y
+  `effects.activateSkill(player, id)` activa una con las mismas comprobaciones y mensajes que el menú del libro.
+  Registra un `SkillBookMenu` en el `ServicesManager` y ComplexEnchants deja de abrir su menú al usar el libro de
+  habilidades: lo abre tu plugin. Es lo que hace ComplexSkills. El libro lleva la marca `complex:skill_book` (un
+  booleano en su `PersistentDataContainer`).

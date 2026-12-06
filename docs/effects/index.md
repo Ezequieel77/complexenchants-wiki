@@ -52,13 +52,14 @@ effects:
 | `conditions` | All must be true ([conditions](conditions.md)). |
 | `levels` | Exact values for specific levels: `levels: { 5: { chance: 100 } }`. Any argument, `chance` or `cooldown`. |
 | `every` | Only for the `interval` trigger: every how many seconds (minimum 1). |
+| `cost` | What it costs, from another plugin: `cost: { complexskills:mana: 20 }` (an amount or a formula). See [costs](costs.md). |
 | *other keys* | The effect's own arguments (`percent`, `potion`…). |
 
 **Errors never half-run an effect.** If an effect has an error (unknown effect, a trigger it can't use,
 a wrong formula, a broken condition…), that whole effect is skipped and the console says exactly where
 and why; the rest keeps working. Unknown keys and out-of-range values are only warnings.
 
-The order of checks when a trigger happens is: cooldown → conditions → chance → targets → effect. If an
+The order of checks when a trigger happens is: cooldown → conditions → chance → targets → cost → effect. If an
 effect does not run, its cooldown is not used up.
 
 ## Where an enchantment is active
@@ -108,3 +109,6 @@ Any number can be a formula: `"10 + 5 * level"`, `"min(level, 3)"`, `"victim_hea
 Using a variable the trigger doesn't have is an error when loading, and the message lists the ones that
 exist there. A result that isn't a number (division by zero…) counts as 0. Formulas that only use `level`
 are calculated once when loading, so in game they cost the same as a plain number.
+
+**Levels above `max-level`** (since 1.2.0): an item with a higher level (for example 255 with `/ce enchant`, or
+one made before lowering `max-level`) works exactly like the maximum level, `level` in formulas included.

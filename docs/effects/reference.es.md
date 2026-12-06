@@ -53,7 +53,7 @@ Los cinco primeros pasan por el [cálculo de daño](mechanics.md#como-se-calcula
 | `actionbar` | `text` | self |
 | `title` | `title`, [`subtitle`: ""], [`fade-in`: 0.5], [`stay`: 2], [`fade-out`: 0.5] (s) | self |
 | `sound` | `sound`, [`volume`: 1], [`pitch`: 1] | self |
-| `particle` | `particle`, [`count`: 10], [`spread`: 0.5] | self |
+| `particle` | `particle`, [`count`: 10], [`spread`: 0.5] y los datos de la partícula (ver abajo) | self |
 | `command` | `command`, [`as`: console] (`console` o `player`) | self (una vez por target) |
 | `cancel_event` | — (triggers cancelables) | — |
 | `repair` | `amount` | — (el objeto encantado) |
@@ -84,6 +84,26 @@ Los cinco primeros pasan por el [cálculo de daño](mechanics.md#como-se-calcula
   Los mensajes de `requirements` de una habilidad activa solo tienen `<name>` (el nombre del encantamiento).
 - **`command`**: los mismos marcadores, en texto plano. En los mobs, `<victim>`, `<attacker>` y `<target>`
   son su UUID, nunca su nombre: un nombre personalizado no puede colar argumentos en un comando de consola.
-- **`particle`**: solo acepta partículas sin datos extra (por ahora, nada de `dust` ni `block`).
+- **`particle`** con datos (desde la 1.2.0): algunas partículas necesitan una opción más.
+  - `dust`: `color` y [`size`: 1] (0.01–4).
+  - `dust_color_transition`: `color`, `color-to` y [`size`: 1].
+  - `entity_effect`, `effect`, `instant_effect`…: `color`.
+  - `block`, `falling_dust`, `block_marker`, `dust_pillar`…: `block` (un bloque, por ejemplo `diamond_block`).
+  - `item`: `item` (un objeto, por ejemplo `golden_apple`).
+
+  Un color es `"#RRGGBB"` o el nombre de un color de Minecraft (`red`, `gold`, `aqua`, `light_purple`…). Si a una
+  partícula le falta su dato, el efecto se salta con un error; datos en una partícula que no los usa son solo un
+  aviso. Las que piden otra cosa (`vibration`, `trail`, `shriek`…) no se admiten. El borde de una `zone` solo usa
+  partículas sin datos.
+
+```yaml
+effects:
+  - effect: particle
+    trigger: melee_attack
+    target: victim
+    particle: dust
+    color: "#B00000"
+    size: 1.5
+```
 - **Tipo Irrompibilidad**: `cancel_event` con el trigger `item_damage` y una `chance`. Solo protege el
   objeto que lleva el encantamiento.

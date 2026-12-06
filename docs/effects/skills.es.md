@@ -18,20 +18,18 @@ effects:
     duration: 8
 ```
 
-- **Cómo se activan**:
-  - con el **libro de habilidades** (`/ce give skillbook <jugadores> [cantidad]`):
-    clic derecho y se abre un menú con tus habilidades, su nivel y su enfriamiento;
-  - con la **tecla** de `skills.keybind` en `config.yml`: `sneak_swap` (agachado + la tecla de cambiar de mano,
-    F), `swap` (solo F) o `none`. Con una sola habilidad disponible, la activa; con varias, abre el menú.
-    `skills.keybind-requires-book` puede hacer que la tecla también pida el libro: `false` (funciona siempre),
-    `hotbar` (el libro en la barra rápida o en la otra mano: el mismo espacio que pagan los jugadores de Bedrock,
-    que no pueden usar las teclas) o `inventory` (en cualquier parte del inventario). Sin el libro, la tecla hace lo
-    normal. La configuración de fábrica del plugin usa `hotbar`.
+- **Cómo se activan**: con el **libro de habilidades** (`/ce give skillbook <jugadores> [cantidad]`): click
+  derecho y se abre un menú con tus habilidades, su nivel y su enfriamiento. Click en una para activarla. No hay
+  combinación de teclas (desde la 1.2.0): Shift + F es de ComplexSkills.
+- **Con ComplexSkills instalado**: el libro es el **mismo objeto** en los dos plugins (`/skills
+  give-book` también lo da) y el click derecho abre el menú del libro de ComplexSkills, con su habilidad **y** estos
+  encantamientos juntos. Los libros viejos de los dos plugins siguen sirviendo.
 - **Qué habilidades tienes**: las de los objetos en la mano, la armadura y la **barra rápida** (con el libro en la
   mano, la espada sigue contando). Fuera de su casilla, los efectos que tocan "el objeto encantado" (`repair`,
   `damage_item`, `remove_enchant`) actúan sobre lo que tengas en la mano.
-- **Antes de activarse**, en este orden: silencio, enfriamiento de la habilidad y requisitos. Si algo falla, el
-  jugador recibe el mensaje y no pasa nada más (ni gasta el enfriamiento).
+- **Antes de activarse**, en este orden: silencio, enfriamiento de la habilidad, requisitos y `cost`. Si algo
+  falla, el jugador recibe el mensaje y no pasa nada más (ni gasta el enfriamiento ni paga nada).
+- **Costo**: `active-skill` también acepta `cost:` (ver [costos](costs.md)); solo puede depender de `level`.
 - **Silencio**: quien tenga la marca `skills.silence-mark` (por defecto `silenced`, la que pone un efecto
   `mark`) no puede usar habilidades.
 - Los efectos de una habilidad pueden tener además sus propias condiciones, probabilidad y enfriamiento, como
@@ -40,8 +38,6 @@ effects:
 ```yaml
 # config.yml
 skills:
-  keybind: sneak_swap
-  keybind-requires-book: hotbar   # false | hotbar | inventory
   silence-mark: silenced
   book:
     material: book

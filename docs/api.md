@@ -27,9 +27,11 @@ Cancellable events, so protection, claim and clan plugins can intervene:
 | `BookPurchaseEvent` | Before a `[buy]` purchase (the shop) is charged. The price can be changed (discounts) |
 | `BookTransmuteEvent` | Before a transmuter is used on a book. The chance can be changed |
 | `EnchantEffectEvent` | Before an effect runs (for example, to stop effects between clan allies) |
+| `BookSuccessEvent` | Before a book's success chance is rolled on an item. The chance can be changed for that roll |
+| `SkillCooldownEvent` | When an active skill is activated, before its cooldown starts. The seconds can be changed |
 | `ComplexEnchantsReloadEvent` | After every successful `/ce reload` (not cancellable) |
 
-Custom effects, conditions and triggers: see the API section of [Effects](#effects-api).
+Custom effects (also passive ones), conditions, triggers and costs: see the API section of [Effects](#effects-api).
 
 Every listener uses `ignoreCancelled = true`, so if your plugin cancels a click or event, ComplexEnchants
 does nothing. Methods that change items must be called on the thread that owns them (the main thread on
@@ -60,3 +62,22 @@ effects.registerTrigger("myplugin:dash", true);         // then: effects.fireTri
   enchantment, the effect, the trigger, the level and the targets. Cancel it (for example, between clan
   allies) and the effect doesn't run nor start its cooldown. It's only created if some plugin listens to it.
 - **`ComplexEnchantsReloadEvent`** is fired after every successful `/ce reload`.
+- **Passive effects** (since 1.2.0): `effects.registerPassiveEffect(CustomPassiveEffect)`. ComplexEnchants calls
+  `apply(context)` when the item becomes active (or changes level) and `remove(context)` when it stops being
+  active, the player logs out or the effects reload. `context.key()` is different for each item and slot, so
+  two items with the same effect can add up.
+- **Costs** (since 1.2.0): `effects.registerCost(CustomCost)` with `canPay(player, amount)`, `pay(player, amount)`
+  and, optionally, `notEnough(player, amount)` for the message an active skill shows when it can't be paid.
+- **Marks and silence** (since 1.2.0): `effects.markLeft(entity, name)` (time left on a mark) and
+  `effects.silenceMark()` (the name of the mark that silences active skills, `skills.silence-mark`). Put that mark
+  to silence a player; check it to respect it in your own skills.
+- **`SkillCooldownEvent`** (since 1.2.0) is fired when an active skill is activated, before its cooldown starts.
+  `setSeconds` makes it shorter or longer.
+- **`BookSuccessEvent`** (since 1.2.0) is fired when a book is applied to an item, right before rolling its
+  success chance. `setSuccessChance` (0–100) changes it for that roll only; the book itself doesn't change.
+- **Active skills from another plugin** (since 1.2.0): `effects.activeSkills(player)` lists the skills the player
+  can use now (enchantment id, name, level, item type and cooldown left) and `effects.activateSkill(player, id)`
+  activates one with the same checks and messages as the book menu. Register a `SkillBookMenu` in the
+  `ServicesManager` and ComplexEnchants stops opening its own menu when the skill book is used: your plugin opens
+  its menu instead. ComplexSkills does exactly this. The book carries the `complex:skill_book` mark (a boolean in
+  its `PersistentDataContainer`).
