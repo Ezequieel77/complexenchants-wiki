@@ -26,6 +26,7 @@ Eventos cancelables, para que los plugins de protecciones, parcelas o clanes pue
 | `EnchantRemoveEvent` | Antes de quitar uno (extractor, comando, API) |
 | `BookPurchaseEvent` | Antes de cobrar una compra con `[buy]` (la tienda). Se puede cambiar el precio (descuentos) |
 | `BookTransmuteEvent` | Antes de usar un transmutador sobre un libro. Se puede cambiar la probabilidad |
+| `OrbOpenEvent` | Al abrir un orbe, con el libro ya sorteado y antes de gastarlo. Se puede cancelar o cambiar el libro |
 | `EnchantEffectEvent` | Antes de ejecutar un efecto (por ejemplo, para impedir efectos entre aliados de un clan) |
 | `BookSuccessEvent` | Antes de tirar la probabilidad de éxito de un libro sobre un objeto. Se puede cambiar para esa tirada |
 | `SkillCooldownEvent` | Al activar una habilidad activa, antes de empezar su enfriamiento. Se pueden cambiar los segundos |

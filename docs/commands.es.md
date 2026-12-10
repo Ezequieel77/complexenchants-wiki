@@ -21,6 +21,7 @@ tiene permiso.
 | `/ce give random <jugadores> [rareza\|any]` (sin rareza: cualquier encantamiento, según su peso) | `complexenchants.command.give` | op |
 | `/ce give extractor\|catalyst\|transmuter <jugadores> [cantidad] [rareza\|any] [valor]` | `complexenchants.command.give` | op |
 | `/ce give slot-expander <jugadores> [cantidad]` | `complexenchants.command.give` | op |
+| `/ce give orb <jugadores> [cantidad] [rareza\|any]` | `complexenchants.command.give` | op |
 | `/ce editor` (crear y editar encantamientos, rarezas, grupos de objetos y encantamientos vanilla en el juego) | `complexenchants.editor` | op |
 
 `complexenchants.admin` da todos los permisos de la tabla. Los textos de `/ce help` están en los archivos de

@@ -26,6 +26,7 @@ Cancellable events, so protection, claim and clan plugins can intervene:
 | `EnchantRemoveEvent` | Before one is removed (extractor, command, API) |
 | `BookPurchaseEvent` | Before a `[buy]` purchase (the shop) is charged. The price can be changed (discounts) |
 | `BookTransmuteEvent` | Before a transmuter is used on a book. The chance can be changed |
+| `OrbOpenEvent` | When an orb is opened, with the book already rolled and before it is used up. It can be cancelled or the book changed |
 | `EnchantEffectEvent` | Before an effect runs (for example, to stop effects between clan allies) |
 | `BookSuccessEvent` | Before a book's success chance is rolled on an item. The chance can be changed for that roll |
 | `SkillCooldownEvent` | When an active skill is activated, before its cooldown starts. The seconds can be changed |

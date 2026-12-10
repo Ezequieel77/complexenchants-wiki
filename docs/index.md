@@ -28,7 +28,7 @@ guide: **[Effects](effects/index.md)**.
   start; see [Installation](getting-started.md#installation)).
 - **Deleted enchantments never break items**: they stay registered as "tombstones".
 - **No required dependencies.** Vault (money in menus) and PlaceholderAPI (placeholders in menus, and our own placeholders) are optional.
-- **Effects**: 32 triggers, 51 conditions and 55 effects (combat, tools, passives, utility), all reloadable
+- **Effects**: 32 triggers, 53 conditions and 55 effects (combat, tools, passives, utility), all reloadable
   with `/ce reload`. See [Effects](effects/index.md).
 - **Folia** supported.
 - All messages in **MiniMessage**, with English and Spanish included. `/ce help` lists the commands each player

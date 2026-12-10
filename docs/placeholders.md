@@ -20,6 +20,10 @@ boolean format.
 **Enchantments** (no player needed): `%ce_enchant_<enchant>_name%`, `_rarity%`, `_max_level%`, `_applicable%`,
 `_description%` (values at the max level); `%ce_count%` (active enchantments), `%ce_rarity_<rarity>_count%`.
 
+**How it is obtained**: `%ce_enchant_<enchantment>_obtain%` and `%ce_rarity_<rarity>_obtain%` (every source, comma
+separated), or one source with `…_obtain_<source>%` (`table`, `villagers`, `loot`, `fishing`, `shop`): `✔ Shop` in
+green or `✘ Shop` in red. Same rules as `<obtain>` in menus.
+
 **Effects**: `%ce_var_<name>%` (player variable), `%ce_mark_<name>%`, `%ce_cooldown_<enchant>%` and
 `%ce_skill_cooldown_<enchant>%` (seconds left, 0 = ready), `%ce_in_combat%`.
 

@@ -106,6 +106,7 @@ ese clic. Se ejecutan en orden:
 | `[message] <texto>`, `[actionbar] <texto>` | Texto al jugador |
 | `[sound] <sonido> [volumen] [tono]` | `ui.button.click 1 1.5` |
 | `[buy] <rareza>` | Compra un libro aleatorio de esa rareza (la tienda) |
+| `[buy-orb] <rareza\|any>` | Compra un orbe de esa rareza (`any` = el genérico). No se vende si no podría dar nada |
 
 Abrir un menú desde otro lo recuerda para `[back]`; cambiar de página no. Abrir un menú sin tener otro
 abierto empieza de cero.
@@ -130,8 +131,8 @@ confirm:                                     # aspecto de la confirmación (del 
 ```
 
 - El coste lo comprueba y lo cobra el plugin antes de las acciones, así que nunca se cobra sin entregar.
-  Con `[buy]` hace falta un hueco libre en el inventario, y `BookPurchaseEvent` puede cancelar o cambiar el
-  precio.
+  Con `[buy]` y `[buy-orb]` hace falta un hueco libre en el inventario, y `BookPurchaseEvent` puede cancelar o
+  cambiar el precio (con `[buy-orb]`, su `getBook()` es el orbe).
 - Si el jugador no puede pagar (o no tiene el `permission`), se ejecutan las `deny-actions`; sin ellas, un aviso.
 - Sin Vault o sin plugin de economía, `MONEY` no se puede pagar y la consola lo avisa.
 
@@ -140,8 +141,13 @@ confirm:                                     # aspecto de la confirmación (del 
 | Dónde | Marcadores |
 |---|---|
 | En todo | `<player>`, `<menu>`, `<page>`, `<pages>`, `<count>` (encantamientos de la lista), `<argument>`, `<filter>`, `<filter-id>` |
-| Menús de rareza | `<rarity>` (nombre; "Todas" con `all`), `<rarity-id>` |
-| Ítems de la lista y menús de encantamiento | `<name>`, `<id>`, `<slug>` (nombre para escribir), `<rarity>`, `<rarity-id>`, `<max-level>` (romano), `<max-level-number>`, `<applicable>`, `<conflicts>`, `<description>` |
+| Menús de rareza | `<rarity>` (nombre; "Todas" con `all`), `<rarity-id>`, `<obtain>` |
+| Ítems de la lista y menús de encantamiento | `<name>`, `<id>`, `<slug>` (nombre para escribir), `<rarity>`, `<rarity-id>`, `<max-level>` (romano), `<max-level-number>`, `<applicable>`, `<conflicts>`, `<description>`, `<obtain>` |
+
+`<obtain>` es cómo se consigue: todas las fuentes que el plugin conoce (mesa de encantamientos, aldeanos, botín de
+cofres, pesca y la tienda de estos menús, `[buy]`/`[buy-orb]`), en verde con ✔ o en rojo con ✘ (`obtain.*` en el
+archivo de idioma). En el lore, una línea con `<obtain>` se repite por cada fuente, como `<description>`. No incluye
+cajas, eventos ni recompensas de otros plugins.
 | Ítems con `cost` / `[buy]` | `<cost>`; `<rarity>` y `<books>` (encantamientos que puede dar) |
 
 Una línea de lore que contenga `<description>` se repite por cada línea de la descripción, con su formato
@@ -156,4 +162,5 @@ a ser `_` para que un valor no pueda añadir argumentos.
 - `/ce menu open <menú> [jugador] [argumento] [página]`, `/ce menu list` (staff, consola, NPC; no exige el
   permiso del menú).
 - El `command:` propio de un menú, o `[open]` desde otro menú (exigen el permiso del menú).
-- API: `api.openMenu(player, "enchant_list", "epic")`, `api.openShop(player)`.
+- API: `api.openMenu(player, "enchant_list", "epic")`, `api.openShop(player)`, `api.createOrb("epic")` (un orbe;
+  `null` = genérico).

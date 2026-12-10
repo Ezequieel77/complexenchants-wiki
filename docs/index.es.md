@@ -33,7 +33,7 @@ Esa parte tiene su propia guía: **[Efectos](effects/index.md)**.
 - **Borrar un encantamiento nunca rompe objetos**: sigue registrado como "tombstone".
 - **Sin dependencias obligatorias.** Vault (dinero en los menús) y PlaceholderAPI (marcadores en los menús, y
   nuestros propios placeholders) son opcionales.
-- **Efectos**: 32 triggers, 51 condiciones y 55 efectos (combate, herramientas, pasivos, utilidad), todos
+- **Efectos**: 32 triggers, 53 condiciones y 55 efectos (combate, herramientas, pasivos, utilidad), todos
   recargables con `/ce reload`. Ver [Efectos](effects/index.md).
 - Compatible con **Folia**.
 - Todos los mensajes en **MiniMessage**, con inglés y español incluidos. `/ce help` lista los comandos que

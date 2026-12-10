@@ -14,7 +14,7 @@ archivos listos para poner en `plugins/ComplexEnchants/enchants/`.
    muestra un error, pégalo en el chat.
 
 !!! tip
-    El prompt ocupa unos 48 KB. Las IAs actuales lo leen entero; con modelos gratuitos muy pequeños, adjúntalo
+    El prompt ocupa unos 49 KB. Las IAs actuales lo leen entero; con modelos gratuitos muy pequeños, adjúntalo
     como archivo en vez de pegarlo.
 
 Se genera a partir de esta documentación, así que siempre coincide con la versión actual del plugin.
@@ -570,6 +570,7 @@ conditions:
 | `attacker_health_below`, `attacker_health_above` | same | attacker |
 | `victim_type`, `attacker_type` | list of entity types, tags (`"#minecraft:undead"`) or `mob`, `monster`, `animal` | victim / attacker |
 | `victim_is_boss` | `true` / `false` (Wither, Ender Dragon) | victim |
+| `victim_mythic`, `attacker_mythic` | list of MythicMobs mob ids (`krampus`; `*` matches any text). Never true without MythicMobs | victim / attacker |
 | `attacker_holding`, `victim_holding` | list of items or tags in the attacker's / victim's main hand | attacker / victim |
 | `has_potion`, `victim_has_potion`, `attacker_has_potion` | list of active potion effects (any of them) | — / victim / attacker |
 | `potion_type` | list of potion effects: the incoming one is one of them | `potion_gain` trigger |

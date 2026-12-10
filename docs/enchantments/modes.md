@@ -35,18 +35,29 @@ where the mode comes from. Vanilla enchantments always keep their vanilla behavi
   random **different** enchantment of the **same rarity**; on fail the transmuter is lost and, by default, the
   book too (`destroy-book-on-fail`). Other plugins can cancel it or change the chance with `BookTransmuteEvent`.
 - **Slot expander**: drag it onto an item to add enchantment slots, up to `slots.max-extra`.
+- **Orb**: right click with it in hand: one of the stack is used up and gives a **random book of its rarity** (the
+  generic one: of any rarity), like `/ce give random`, with that rarity's success chance. Use it to give
+  "unopened" books that can be kept, traded or sold. Clicking a chest, door… uses the block (sneak to open the
+  orb). With a full inventory the book drops at your feet. If its rarity has no active enchantments (or no longer
+  exists), it says so and is not used up. In `items.yml`: `firework-color` (star colour, with material
+  `firework_star`), `colors` (colour per rarity) and `sound` (`none` = no sound). Other plugins can cancel it or
+  change the book with `OrbOpenEvent`.
 
-The extractor, the catalyst and the transmuter are either **of a rarity** or **generic**:
+No helper item works as a crafting ingredient (crafting table or crafter): the extractor is an ink sac and the orb
+a firework star, but they are never used up in vanilla recipes.
+
+The extractor, the catalyst, the transmuter and the orb are either **of a rarity** or **generic**:
 
 | | Of a rarity (e.g. legendary) | Generic |
 |---|---|---|
 | Extractor | only takes legendary enchantments from the item | any |
 | Catalyst | only works on legendary books | any book |
 | Transmuter | only accepts legendary books (and gives another legendary) | any book (gives another of its rarity) |
+| Orb | gives a legendary book | gives a book of any rarity |
 
 Used on something of another rarity, they say so and are not used up.
-`/ce give extractor|catalyst|transmuter <players> [amount] [rarity|any] [value]`: without a rarity (or with
-`any`) you get the generic one; without a value it is rolled from `items.yml`. In `items.yml`, `<rarity>` is the
+`/ce give extractor|catalyst|transmuter <players> [amount] [rarity|any] [value]` and
+`/ce give orb <players> [amount] [rarity|any]`: without a rarity (or with `any`) you get the generic one; without a value it is rolled from `items.yml`. In `items.yml`, `<rarity>` is the
 rarity's name, `generic:` changes only what you write in it for the generic look (name, lore, material, model),
 and `any-rarity` is what `<rarity>` shows in the generic one. Items made before 1.1.0: extractors and catalysts
 become generic (old extractors no longer fail: their chance goes to the book), transmuters keep their rarity.

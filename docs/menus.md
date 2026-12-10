@@ -103,6 +103,7 @@ They run in order:
 | `[message] <text>`, `[actionbar] <text>` | Text to the player |
 | `[sound] <sound> [volume] [pitch]` | `ui.button.click 1 1.5` |
 | `[buy] <rarity>` | Buys a random book of that rarity (the shop) |
+| `[buy-orb] <rarity\|any>` | Buys an orb of that rarity (`any` = the generic one). Not sold if it could give nothing |
 
 Opening a menu from another one remembers it for `[back]`; changing page doesn't. Opening a menu with none
 open starts again.
@@ -127,8 +128,8 @@ confirm:                                     # look of the confirmation (menu le
 ```
 
 - The cost is checked and charged by the plugin, before the actions run, so nobody is charged without
-  getting what they paid for. With `[buy]`, the inventory must have a free slot and `BookPurchaseEvent`
-  can cancel or change the price.
+  getting what they paid for. With `[buy]` and `[buy-orb]`, the inventory must have a free slot and
+  `BookPurchaseEvent` can cancel or change the price (with `[buy-orb]`, its `getBook()` is the orb).
 - If the player can't pay (or lacks the `permission`), `deny-actions` run instead; without them, a message.
 - Without Vault or an economy plugin, `MONEY` can't be paid and the console says so.
 
@@ -137,8 +138,13 @@ confirm:                                     # look of the confirmation (menu le
 | Where | Placeholders |
 |---|---|
 | Everywhere | `<player>`, `<menu>`, `<page>`, `<pages>`, `<count>` (enchantments in the list), `<argument>`, `<filter>`, `<filter-id>` |
-| Rarity menus | `<rarity>` (name, "All" for `all`), `<rarity-id>` |
-| List items and enchantment menus | `<name>`, `<id>`, `<slug>` (name to type), `<rarity>`, `<rarity-id>`, `<max-level>` (roman), `<max-level-number>`, `<applicable>`, `<conflicts>`, `<description>` |
+| Rarity menus | `<rarity>` (name, "All" for `all`), `<rarity-id>`, `<obtain>` |
+| List items and enchantment menus | `<name>`, `<id>`, `<slug>` (name to type), `<rarity>`, `<rarity-id>`, `<max-level>` (roman), `<max-level-number>`, `<applicable>`, `<conflicts>`, `<description>`, `<obtain>` |
+
+`<obtain>` is how it can be obtained: every source the plugin knows (enchanting table, villagers, chest loot,
+fishing and the shop of these menus, `[buy]`/`[buy-orb]`), green with ✔ or red with ✘ (`obtain.*` in the language
+file). In lore, a line with `<obtain>` is repeated once per source, like `<description>`. Crates, events and other
+plugins' rewards are not included.
 | Items with `cost` / `[buy]` | `<cost>`; `<rarity>` and `<books>` (enchantments it can give) |
 
 A lore line containing `<description>` is repeated for each description line, keeping its format
@@ -153,4 +159,5 @@ inserted as plain text (a player's nickname can't add formatting), and in `[cons
 - `/ce menu open <menu> [player] [argument] [page]`, `/ce menu list` (staff, console, NPCs; skips the
   menu's permission).
 - A menu's own `command:`, or `[open]` from another menu (they check the menu's permission).
-- API: `api.openMenu(player, "enchant_list", "epic")`, `api.openShop(player)`.
+- API: `api.openMenu(player, "enchant_list", "epic")`, `api.openShop(player)`, `api.createOrb("epic")` (an orb;
+  `null` = generic).

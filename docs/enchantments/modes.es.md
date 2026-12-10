@@ -37,18 +37,29 @@ sale el modo. Los encantamientos vanilla siempre se comportan como en vanilla.
   convierte en otro encantamiento **distinto** al azar de la **misma rareza**; si falla, se pierde el transmutador
   y, por defecto, también el libro (`destroy-book-on-fail`). Otros plugins pueden cancelarlo o cambiar la
   probabilidad con `BookTransmuteEvent`.
+- **Orbe**: con click derecho en la mano se gasta uno del montón y da un **libro al azar de su rareza** (el
+  genérico, de cualquiera), igual que `/ce give random`, con la probabilidad de éxito de esa rareza. Sirve para
+  dar libros "sin abrir" que se pueden guardar, intercambiar o vender. Con click en un cofre, una puerta… se usa
+  el bloque (agachado se abre el orbe). Si el inventario está lleno, el libro cae a los pies. Si su rareza no tiene
+  encantamientos activos (o ya no existe), avisa y no se gasta. En `items.yml`: `firework-color` (color de la
+  estrella, con material `firework_star`), `colors` (color por rareza) y `sound` (`none` = sin sonido). Otros
+  plugins pueden cancelarlo o cambiar el libro con `OrbOpenEvent`.
 
-El extractor, el catalizador y el transmutador son **de una rareza** o **genéricos**:
+Ningún objeto auxiliar sirve como ingrediente de crafteo (ni en la mesa ni en el crafteador): el extractor es una
+bolsa de tinta y el orbe una estrella de fuegos artificiales, pero no se gastan en recetas vanilla.
+
+El extractor, el catalizador, el transmutador y el orbe son **de una rareza** o **genéricos**:
 
 | | De una rareza (p. ej. legendary) | Genérico |
 |---|---|---|
 | Extractor | solo saca del objeto encantamientos legendarios | cualquiera |
 | Catalizador | solo sirve en libros legendarios | cualquier libro |
 | Transmutador | solo acepta libros legendarios (y da otro legendario) | cualquier libro (da otro de su rareza) |
+| Orbe | da un libro legendario | da un libro de cualquier rareza |
 
 Usados sobre algo de otra rareza, avisan y no se gastan.
-`/ce give extractor|catalyst|transmuter <jugadores> [cantidad] [rareza|any] [valor]`: sin rareza (o con `any`)
-se da el genérico; sin valor, se sortea con `items.yml`. En `items.yml`, `<rarity>` es el nombre de la rareza,
+`/ce give extractor|catalyst|transmuter <jugadores> [cantidad] [rareza|any] [valor]` y
+`/ce give orb <jugadores> [cantidad] [rareza|any]`: sin rareza (o con `any`) se da el genérico; sin valor, se sortea con `items.yml`. En `items.yml`, `<rarity>` es el nombre de la rareza,
 `generic:` cambia solo lo que escribas para el aspecto del genérico (nombre, lore, material, modelo) y
 `any-rarity` es lo que muestra `<rarity>` en el genérico. Objetos de antes de la 1.1.0: los extractores y
 catalizadores pasan a ser genéricos (los extractores viejos ya no fallan: su probabilidad pasa al libro) y los

@@ -5,6 +5,7 @@
 | Servidor | Java |
 |---|---|
 | Paper **1.21.11** (o derivados como Purpur) | 21 |
+| Paper **26.1.2** | 25 |
 | Paper **26.3** | 25 |
 | Folia (mismas versiones) | igual |
 

@@ -20,6 +20,7 @@ Main command `/complexenchants`, alias `/ce`. Players only see the subcommands t
 | `/ce give random <players> [rarity\|any]` (without a rarity: any enchantment, by weight) | `complexenchants.command.give` | op |
 | `/ce give extractor\|catalyst\|transmuter <players> [amount] [rarity\|any] [value]` | `complexenchants.command.give` | op |
 | `/ce give slot-expander <players> [amount]` | `complexenchants.command.give` | op |
+| `/ce give orb <players> [amount] [rarity\|any]` | `complexenchants.command.give` | op |
 | `/ce editor` (create and edit enchantments, rarities, item groups and vanilla enchantments in game) | `complexenchants.editor` | op |
 
 `complexenchants.admin` grants every permission above. The texts of `/ce help` are in the lang files

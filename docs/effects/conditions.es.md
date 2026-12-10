@@ -20,6 +20,7 @@ conditions:
 | `attacker_health_below`, `attacker_health_above` | igual | atacante |
 | `victim_type`, `attacker_type` | lista de tipos de entidad, etiquetas (`"#minecraft:undead"`) o `mob`, `monster`, `animal` | víctima / atacante |
 | `victim_is_boss` | `true` / `false` (Wither, Dragón del End) | víctima |
+| `victim_mythic`, `attacker_mythic` | lista de ids de mobs de MythicMobs (`krampus`; `*` sirve de comodín). Sin MythicMobs nunca se cumple | víctima / atacante |
 | `attacker_holding`, `victim_holding` | lista de objetos o etiquetas en la mano principal del atacante / la víctima | atacante / víctima |
 | `has_potion`, `victim_has_potion`, `attacker_has_potion` | lista de pociones activas (basta una) | — / víctima / atacante |
 | `potion_type` | lista de pociones: la que llega es una de ellas | trigger `potion_gain` |
