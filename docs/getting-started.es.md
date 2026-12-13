@@ -12,7 +12,7 @@
 **No** funciona en Spigot: no tiene una forma soportada de registrar encantamientos.
 
 Opcional: **Vault** con un plugin de economía (EssentialsX, CMI…), solo para los ítems de menú que cobran
-dinero; **PlaceholderAPI**, para sus marcadores en los menús y para [los placeholders propios de ComplexEnchants](placeholders.md).
+dinero; **WorldGuard**, para las regiones de las [zonas de encantamiento](enchantments/zones.md); **PlaceholderAPI**, para sus marcadores en los menús y para [los placeholders propios de ComplexEnchants](placeholders.md).
 
 ## Instalación
 

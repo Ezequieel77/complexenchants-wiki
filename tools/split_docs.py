@@ -20,9 +20,10 @@ PAGES = {
     "enchantments/creating": (None, None, [(R, 4)], None),
     "enchantments/modes": ("Modes: BOOKS and VANILLA", "Modos: LIBROS y VANILLA", [(R, 3), (R, 7), (R, 8)], None),
     "enchantments/vanilla": (None, None, [(R, 9)], None),
-    "enchantments/slots": (None, None, [(R, 10)], None),
-    "enchantments/display": (None, None, [(R, 11)], None),
-    "menus": (None, None, [(R, 12)], None),
+    "enchantments/zones": (None, None, [(R, 10)], None),
+    "enchantments/slots": (None, None, [(R, 11)], None),
+    "enchantments/display": (None, None, [(R, 12)], None),
+    "menus": (None, None, [(R, 13)], None),
     "effects/index": ("Effects", "Efectos", [(E, 0), (E, 1), (E, 4), (E, 5)], E),
     "effects/groups": (None, None, [(E, 2)], None),
     "effects/skills": (None, None, [(E, 3)], None),
@@ -33,16 +34,16 @@ PAGES = {
     "effects/reference": (None, None, [(E, 10)], None),
     "effects/mechanics": ("How effects work", "Cómo funcionan los efectos", [(E, 11), (E, 12), (E, 13), (E, 14)], None),
     "effects/debugging": ("Debugging and limitations", "Depuración y limitaciones", [(E, 15), (E, 17)], None),
-    "placeholders": (None, None, [(R, 13)], None),
-    "commands": (None, None, [(R, 14)], None),
-    "api": ("API for developers", "API para desarrolladores", [(R, 15), (E, 16)], None),
+    "placeholders": (None, None, [(R, 14)], None),
+    "commands": (None, None, [(R, 15)], None),
+    "api": ("API for developers", "API para desarrolladores", [(R, 16), (E, 16)], None),
     "compatibility": ("Compatibility and performance", "Compatibilidad y rendimiento",
-                      [(R, 16), (R, 17), (R, 18)], None),
-    "faq": (None, None, [(R, 19)], None),
+                      [(R, 17), (R, 18), (R, 19)], None),
+    "faq": (None, None, [(R, 20)], None),
 }
 
 # En la página de la API, la sección de efectos repetiría el título "API for developers".
-RENAME = {(E, 16): ("Effects API", "API de efectos"), (R, 15): ("Enchantments API", "API de encantamientos")}
+RENAME = {(E, 16): ("Effects API", "API de efectos"), (R, 16): ("Enchantments API", "API de encantamientos")}
 
 
 def github_slug(text):

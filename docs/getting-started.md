@@ -12,7 +12,7 @@
 Spigot is **not** supported: it has no supported way to register enchantments.
 
 Optional: **Vault** plus an economy plugin (EssentialsX, CMI…), only for menu items that cost money;
-**PlaceholderAPI**, for its placeholders in menus and for [ComplexEnchants' own placeholders](placeholders.md).
+**WorldGuard**, for the regions of [enchanting zones](enchantments/zones.md); **PlaceholderAPI**, for its placeholders in menus and for [ComplexEnchants' own placeholders](placeholders.md).
 
 ## Installation
 

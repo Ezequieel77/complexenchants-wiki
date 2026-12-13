@@ -64,6 +64,7 @@ plugins:
             Creating an enchantment: Crear un encantamiento
             "Modes: BOOKS and VANILLA": "Modos: LIBROS y VANILLA"
             Vanilla enchantments: Encantamientos vanilla
+            Enchanting zones: Zonas de encantamiento
             Enchantment slots: Ranuras de encantamiento
             How enchantments are displayed: Cómo se muestran
             Menus and shop: Menús y tienda
@@ -109,6 +110,7 @@ nav:
       - Creating an enchantment: enchantments/creating.md
       - "Modes: BOOKS and VANILLA": enchantments/modes.md
       - Vanilla enchantments: enchantments/vanilla.md
+      - Enchanting zones: enchantments/zones.md
       - Enchantment slots: enchantments/slots.md
       - How enchantments are displayed: enchantments/display.md
       - Menus and shop: menus.md
